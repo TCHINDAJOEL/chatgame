@@ -1,0 +1,54 @@
+{
+  "name": "chatgame-backend-adonis",
+  "version": "1.0.0",
+  "description": "ChatGame Backend - AdonisJS API",
+  "scripts": {
+    "dev": "node ace serve --watch",
+    "build": "node ace build --production",
+    "start": "node server.js",
+    "test": "node ace test",
+    "lint": "eslint . --ext=.ts",
+    "format": "prettier --write ."
+  },
+  "keywords": [
+    "adonisjs",
+    "chatgame",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@adonisjs/core": "^6.12.1",
+    "@adonisjs/lucid": "^20.6.0",
+    "@adonisjs/auth": "^9.2.3",
+    "@adonisjs/cors": "^2.2.1",
+    "@adonisjs/session": "^7.4.2",
+    "@adonisjs/shield": "^8.1.1",
+    "luxon": "^3.4.4",
+    "pg": "^8.11.3",
+    "proxy-addr": "^2.0.7",
+    "reflect-metadata": "^0.2.1",
+    "socket.io": "^4.7.4"
+  },
+  "devDependencies": {
+    "@adonisjs/assembler": "^7.7.0",
+    "@adonisjs/eslint-config": "^1.3.0",
+    "@adonisjs/prettier-config": "^1.3.0",
+    "@adonisjs/tsconfig": "^1.3.0",
+    "@japa/assert": "^3.0.0",
+    "@japa/plugin-adonisjs": "^3.0.1",
+    "@japa/runner": "^3.1.2",
+    "@swc/core": "^1.4.8",
+    "@types/luxon": "^3.4.2",
+    "@types/node": "^20.11.30",
+    "@types/proxy-addr": "^2.0.3",
+    "eslint": "^8.57.0",
+    "pino-pretty": "^11.0.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "prettier": "@adonisjs/prettier-config"
+}

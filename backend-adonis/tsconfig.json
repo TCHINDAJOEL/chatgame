@@ -1,0 +1,14 @@
+{
+  "extends": "@adonisjs/tsconfig/tsconfig.app.json",
+  "compilerOptions": {
+    "rootDir": "./",
+    "outDir": "./build",
+    "paths": {
+      "#controllers/*": ["./app/Controllers/*.js"],
+      "#models/*": ["./app/Models/*.js"],
+      "#middleware/*": ["./app/Middleware/*.js"],
+      "#config/*": ["./config/*.js"],
+      "#start/*": ["./start/*.js"]
+    }
+  }
+}
