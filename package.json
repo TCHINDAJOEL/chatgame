@@ -1,28 +1,48 @@
 {
-	"name": "chat-app-yt",
+	"name": "chatgame-nuxt-adonis-capacitor",
 	"version": "1.0.0",
-	"description": "![Demo App](https://i.ibb.co/fXmZdnz/Screenshot-10.png)",
-	"main": "server.js",
-	"scripts": {
-		"server": "nodemon backend/server.js",
-		"start": "node backend/server.js",
-		"build": "npm install && npm install --prefix frontend && npm run build --prefix frontend"
-	},
+	"description": "ChatGame - Application de chat avec jeux intégrés (Nuxt + Adonis + Capacitor)",
+	"main": "index.js",
 	"type": "module",
-	"keywords": [],
-	"author": "",
-	"license": "ISC",
-	"dependencies": {
-		"axios": "^1.7.7",
-		"bcryptjs": "^2.4.3",
-		"cookie-parser": "^1.4.7",
-		"dotenv": "^16.4.5",
-		"express": "^4.21.1",
-		"jsonwebtoken": "^9.0.2",
-		"mongoose": "^8.7.1",
-		"socket.io": "^4.8.0"
+	"scripts": {
+		"dev:frontend": "cd frontend-nuxt && npm run dev",
+		"dev:backend": "cd backend-adonis && npm run dev",
+		"dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+		"build:frontend": "cd frontend-nuxt && npm run build",
+		"build:backend": "cd backend-adonis && npm run build",
+		"build": "npm run build:backend && npm run build:frontend",
+		"install:all": "npm install && cd frontend-nuxt && npm install && cd ../backend-adonis && npm install",
+		"db:migrate": "cd backend-adonis && node ace migration:run",
+		"db:seed": "cd backend-adonis && node ace db:seed",
+		"db:reset": "cd backend-adonis && node ace migration:rollback && node ace migration:run && node ace db:seed",
+		"cap:init": "npx cap init",
+		"cap:add:android": "npx cap add android",
+		"cap:add:ios": "npx cap add ios",
+		"cap:sync": "cd frontend-nuxt && npm run build && cd .. && npx cap sync",
+		"cap:open:android": "npx cap open android",
+		"cap:open:ios": "npx cap open ios"
 	},
+	"keywords": [
+		"chatgame",
+		"nuxt",
+		"adonisjs",
+		"capacitor",
+		"postgresql",
+		"chat",
+		"games"
+	],
+	"author": "",
+	"license": "MIT",
 	"devDependencies": {
-		"nodemon": "^3.1.7"
+		"@capacitor/cli": "^6.1.0",
+		"concurrently": "^8.2.2"
+	},
+	"dependencies": {
+		"@capacitor/android": "^6.1.0",
+		"@capacitor/core": "^6.1.0",
+		"@capacitor/ios": "^6.1.0"
+	},
+	"engines": {
+		"node": ">=20.0.0"
 	}
 }

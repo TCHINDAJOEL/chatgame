@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "ChatGame Local DB",
+      "Group": "Servers",
+      "Host": "localhost",
+      "Port": 5432,
+      "MaintenanceDB": "chatgame",
+      "Username": "postgres",
+      "SSLMode": "prefer",
+      "PassFile": "/tmp/pgpassfile"
+    }
+  }
+}
